@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· नमस्ते ·  Today's Sādhanā  ·</div>
+    <h1 class="page-title">Namaste, <em id="greetName">Sadhaka</em></h1>
+    <p class="page-lede" id="greetLede">Your practice continues.</p>
+
+    <div id="unlockBanner" style="display:none;" class="card" >
+      <span class="stage-status-tag tag-pending">Awaiting Guruji</span>
+      <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--paper-2);margin:8px 0 14px;">
+        Your request to advance to the next stage is pending a conversation with Guruji.
+      </p>
+      <a href="calendar.html" class="btn btn-crimson"><span>View Request</span><span class="arrow">→</span></a>
+    </div>
+
+    <div class="card-grid grid-2" style="margin-bottom:22px;align-items:stretch;">
+      <div class="card" style="display:flex;gap:24px;align-items:center;">
+        <div class="ring-wrap">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle class="ring-track" cx="66" cy="66" r="58"></circle>
+            <circle class="ring-fill" id="progressRing" cx="66" cy="66" r="58"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="day-num" id="dayNum">1</span>
+            <span class="day-lab">Day</span>
+          </div>
+        </div>
+        <div>
+          <div class="stage-status-tag tag-current">In Progress</div>
+          <h3 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:24px;margin:4px 0 4px;" id="stageTitle">Stage</h3>
+          <p style="color:var(--ink-mute);font-size:13.5px;margin:0 0 14px;" id="stageSub">—</p>
+          <a href="journey.html" class="btn btn-ghost"><span>View Full Journey</span><span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono-label" style="margin-bottom:12px;">॥ अष्टमी ॥ · Next Ashṭamī</div>
+        <div style="font-family:var(--display);font-size:34px;color:var(--gold-3);" id="ashtamiCountdown">—</div>
+        <p style="color:var(--ink-mute);font-size:13.5px;margin:10px 0 16px;">The sacred monthly observance — the same night for every sādhaka, whatever your stage or path.</p>
+        <a href="#" class="btn btn-ghost" onclick="showToast('Ashṭamī observance details — same page for all sādhakas.'); return false;"><span>Ashṭamī Details</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="card-grid grid-3" style="margin-bottom:36px;">
+      <div class="card stat-tile">
+        <span class="num" id="statJapaToday">0</span>
+        <span class="lab">Japa Logged Today</span>
+      </div>
+      <div class="card stat-tile">
+        <span class="num" id="statJournalWeek">0</span>
+        <span class="lab">Journal Entries This Week</span>
+      </div>
+      <div class="card stat-tile">
+        <span class="num" id="statStageProgress">0%</span>
+        <span class="lab">Current Stage Progress</span>
+      </div>
+    </div>
+
+    <div class="divider-orn"><span class="glyph">◇</span></div>
+
+    <h2 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:22px;color:var(--paper);margin-bottom:16px;">Continue your practice</h2>
+    <div class="card-grid grid-3">
+      <a href="japa.html" class="card" style="text-decoration:none;">
+        <div class="skt" style="font-size:26px;color:var(--gold);margin-bottom:10px;">जप</div>
+        <h3 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:19px;color:var(--paper);margin:0 0 6px;">Log Japa</h3>
+        <p style="color:var(--ink-mute);font-size:13px;margin:0;">Record today's count and mantra.</p>
+      </a>
+      <a href="journal.html" class="card" style="text-decoration:none;">
+        <div class="skt" style="font-size:26px;color:var(--gold);margin-bottom:10px;">लेख</div>
+        <h3 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:19px;color:var(--paper);margin:0 0 6px;">Write in Journal</h3>
+        <p style="color:var(--ink-mute);font-size:13px;margin:0;">A private note, visible to Guruji.</p>
+      </a>
+      <a href="documents.html" class="card" style="text-decoration:none;">
+        <div class="skt" style="font-size:26px;color:var(--gold);margin-bottom:10px;">ग्रन्थ</div>
+        <h3 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:19px;color:var(--paper);margin:0 0 6px;">Sacred Documents</h3>
+        <p style="color:var(--ink-mute);font-size:13px;margin:0;">Texts for your current stage.</p>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  const stages = stagesForPath(STATE.path);
+  const stage = stages[STATE.currentStageId - 1];
+  const maxDays = stage.days[1];
+  const pct = Math.min(STATE.dayInStage / maxDays, 1);
+
+  document.getElementById('greetName').textContent = (STATE.user.spiritualName || STATE.user.name.split(' ')[0]);
+  document.getElementById('greetLede').textContent = STATE.path === 'bhairava'
+    ? 'Walking the Bhairava Anugraha mandala — steady practice, steady grace.'
+    : 'Walking the path of Devi Upāsanā — communion with the Divine Mother.';
+
+  document.getElementById('dayNum').textContent = STATE.dayInStage;
+  document.getElementById('stageTitle').textContent = `${stage.mandala} · ${stage.title}`;
+  document.getElementById('stageSub').textContent = stage.subtitle;
+  document.getElementById('statStageProgress').textContent = Math.round(pct * 100) + '%';
+
+  const r = 58, C = 2 * Math.PI * r;
+  const ring = document.getElementById('progressRing');
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C * (1 - pct);
+
+  if (getStageStatus(STATE.currentStageId + 1) === 'pending_unlock') {
+    document.getElementById('unlockBanner').style.display = 'block';
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const todayJapa = STATE.japaLog.filter(e => e.date === today).reduce((s, e) => s + e.count, 0);
+  document.getElementById('statJapaToday').textContent = todayJapa;
+
+  const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+  const journalWeek = STATE.journalLog.filter(e => new Date(e.date) >= weekAgo).length;
+  document.getElementById('statJournalWeek').textContent = journalWeek;
+
+  // Simple upcoming Ashtami countdown against a fixed sample date
+  const ashtami = new Date('2026-08-14T05:04:00');
+  const now = new Date();
+  const diffDays = Math.max(0, Math.ceil((ashtami - now) / 86400000));
+  document.getElementById('ashtamiCountdown').textContent = diffDays > 0 ? `${diffDays} days` : 'Today';
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhairava Anugraha — Sadhaka Portal</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body { justify-content: center; align-items: center; }
+  .splash { text-align: center; padding: 40px 20px; max-width: 560px; }
+  .splash .om { font-family: var(--skt); font-size: 54px; color: var(--gold); display: block; margin-bottom: 18px; }
+  .splash h1 { font-family: var(--display); font-weight: 400; font-size: 44px; margin: 0 0 6px; color: var(--paper); }
+  .splash h1 em { font-style: italic; color: var(--gold-3); }
+  .splash .sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 30px; }
+  .splash .lede { color: var(--ink-mute); font-size: 15.5px; margin-bottom: 36px; }
+  .splash-form { text-align: left; }
+</style>
+</head>
+<body>
+  <div class="splash">
+    <span class="om">ॐ</span>
+    <div class="mono-label" style="justify-content:center;display:flex;margin-bottom:14px;">Sadhaka Portal · Prototype</div>
+    <h1>Bhairava <em>Anugraha</em></h1>
+    <p class="lede">Your practice, your record, your path — held in one quiet place. Log your japa, keep your journal, and see exactly where you stand in your sādhanā.</p>
+
+    <div class="card splash-form" style="text-align:left;">
+      <div class="field">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" placeholder="Your name" value="Ananda Kumar">
+      </div>
+      <div class="field" style="margin-bottom:24px;">
+        <label for="snameInput">Spiritual name (optional)</label>
+        <input type="text" id="snameInput" placeholder="Given by Guruji" value="Śivadās">
+      </div>
+      <button class="btn btn-block" id="enterBtn"><span>Enter the Portal</span><span class="arrow">→</span></button>
+    </div>
+    <p class="help-text" style="margin-top:20px;">Prototype note: this is a clickable design draft with sample data stored in your browser — nothing here is connected to the real site yet.</p>
+  </div>
+
+<script src="assets/app.js"></script>
+<script>
+  document.getElementById('enterBtn').addEventListener('click', () => {
+    const name = document.getElementById('nameInput').value.trim() || 'Ananda Kumar';
+    const sname = document.getElementById('snameInput').value.trim();
+    STATE.user.name = name;
+    STATE.user.spiritualName = sname;
+    STATE.user.initial = name.charAt(0).toUpperCase();
+    STATE.onboarded = true;
+    persist();
+    window.location.href = STATE.path ? 'dashboard.html' : 'choose-path.html';
+  });
+</script>
+</body>
+</html>

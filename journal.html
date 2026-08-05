@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· अनुभव ·  Experiences in Sādhanā  ·</div>
+    <h1 class="page-title">Your <em>Journal</em></h1>
+    <p class="page-lede">A private record of what arises in your practice — the stillness, the resistance, the small shifts. Every entry is visible to Guruji, so he can meet you where you are.</p>
+
+    <div class="card" style="margin-bottom:32px;">
+      <div class="mono-label" style="margin-bottom:16px;">New Entry</div>
+      <form id="journalForm">
+        <div class="field">
+          <label for="jrDate">Date</label>
+          <input type="date" id="jrDate">
+        </div>
+        <div class="field">
+          <label for="jrText">What arose in your sādhanā today?</label>
+          <textarea id="jrText" placeholder="Write freely — this is read only by you and Guruji."></textarea>
+        </div>
+        <button type="submit" class="btn"><span>Save Entry</span><span class="arrow">→</span></button>
+      </form>
+    </div>
+
+    <div class="divider-orn"><span class="glyph">◇</span></div>
+
+    <h2 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:22px;color:var(--paper);margin-bottom:6px;">Past Entries</h2>
+    <div class="card" id="journalList" style="padding-top:6px;"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  document.getElementById('jrDate').value = new Date().toISOString().slice(0, 10);
+
+  document.getElementById('journalForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const date = document.getElementById('jrDate').value;
+    const text = document.getElementById('jrText').value.trim();
+    if (!text) { showToast('Write something before saving.'); return; }
+    STATE.journalLog.unshift({ date, text });
+    persist();
+    document.getElementById('jrText').value = '';
+    showToast('Entry saved — visible to Guruji.');
+    renderJournal();
+  });
+
+  function renderJournal() {
+    const list = document.getElementById('journalList');
+    list.innerHTML = '';
+    if (STATE.journalLog.length === 0) {
+      list.innerHTML = `<p style="color:var(--ink-mute);font-style:italic;">No entries yet.</p>`;
+      return;
+    }
+    STATE.journalLog.forEach(entry => {
+      const div = document.createElement('div');
+      div.className = 'journal-entry';
+      div.innerHTML = `
+        <span class="je-date">${entry.date}</span><span class="je-visible">Visible to Guruji</span>
+        <p>"${entry.text}"</p>`;
+      list.appendChild(div);
+    });
+  }
+  renderJournal();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Path — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  main.page { display:flex; align-items:center; }
+  .choose-wrap { max-width: 760px; margin: 0 auto; text-align: center; }
+</style>
+</head>
+<body>
+
+<main class="page">
+  <div class="container choose-wrap">
+    <div class="eyebrow" style="justify-content:center;">·  मार्ग निर्णयः  ·  Choose Your Path  ·</div>
+    <h1 class="page-title">One deity.<br><em>One mandala.</em></h1>
+    <p class="page-lede" style="margin-left:auto;margin-right:auto;">
+      Traditionally a sādhaka commits to a single mandala at a time. Choose the path you'll walk now —
+      you can request the second path from Guruji later, once your foundation is steady.
+    </p>
+
+    <div class="radio-cards" style="margin-top:20px;">
+      <div class="radio-card" id="cardBhairava" data-path="bhairava">
+        <div class="rc-glyph">भै</div>
+        <h3>Bhairava Anugraha</h3>
+        <p>The Batuka Bhairava mandala — mantra, viniyoga, and the fierce compassion of Guru Bhairava.</p>
+      </div>
+      <div class="radio-card" id="cardDevi" data-path="devi">
+        <div class="rc-glyph">दे</div>
+        <h3>Devi Upāsanā</h3>
+        <p>Communion with the Divine Mother — Devi worship, Devi Padathi, and Vishesh Sādhana.</p>
+      </div>
+    </div>
+
+    <button class="btn" id="confirmBtn" style="margin-top:32px;" disabled>
+      <span>Begin This Path</span><span class="arrow">→</span>
+    </button>
+    <p class="help-text" style="margin-top:16px;">Both paths together requires Guruji's approval — you can request this from your Dashboard once you've begun.</p>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  let picked = null;
+  document.querySelectorAll('.radio-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      picked = card.getAttribute('data-path');
+      document.getElementById('confirmBtn').removeAttribute('disabled');
+    });
+  });
+  document.getElementById('confirmBtn').addEventListener('click', () => {
+    if (!picked) return;
+    STATE.path = picked;
+    STATE.currentStageId = 1;
+    STATE.dayInStage = 62;
+    persist();
+    window.location.href = 'dashboard.html';
+  });
+</script>
+</body>
+</html>

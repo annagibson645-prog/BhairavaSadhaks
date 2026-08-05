@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japa Log — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· जप ·  Mantra & Japa  ·</div>
+    <h1 class="page-title">Japa <em>Log</em></h1>
+    <p class="page-lede">Tap the mala to count as you chant, or log a completed sitting by hand. Every entry is saved to your record, visible to Guruji.</p>
+
+    <div class="card-grid grid-2" style="align-items:start;">
+      <div class="card">
+        <div class="japa-counter-wrap">
+          <div class="mala-bead" id="malaBead">
+            <span class="count" id="tapCount">0</span>
+            <span class="word skt">जप</span>
+            <span class="tap-hint">Tap to count</span>
+          </div>
+          <button class="btn btn-ghost" id="saveTapBtn"><span>Save This Sitting</span><span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono-label" style="margin-bottom:16px;">Log a Sitting Manually</div>
+        <form id="japaForm">
+          <div class="field">
+            <label for="jDate">Date</label>
+            <input type="date" id="jDate">
+          </div>
+          <div class="field">
+            <label for="jCount">Count</label>
+            <input type="number" id="jCount" placeholder="e.g. 108" min="1">
+          </div>
+          <div class="field">
+            <label for="jMantra">Mantra</label>
+            <input type="text" id="jMantra" value="Bhairava Mūla Mantra">
+          </div>
+          <div class="field">
+            <label for="jNotes">Notes (optional)</label>
+            <textarea id="jNotes" placeholder="Anything you noticed during this sitting..." style="min-height:70px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-block"><span>Log Sitting</span><span class="arrow">→</span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="divider-orn"><span class="glyph">◇</span></div>
+
+    <h2 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:22px;color:var(--paper);margin-bottom:16px;">History</h2>
+    <div class="card">
+      <table class="log-table">
+        <thead><tr><th>Date</th><th>Mantra</th><th>Count</th><th>Notes</th></tr></thead>
+        <tbody id="japaTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
+
+  let tapCount = 0;
+  const malaBead = document.getElementById('malaBead');
+  malaBead.addEventListener('click', () => {
+    tapCount += 1;
+    document.getElementById('tapCount').textContent = tapCount;
+  });
+
+  document.getElementById('saveTapBtn').addEventListener('click', () => {
+    if (tapCount === 0) { showToast('Tap the mala at least once before saving.'); return; }
+    STATE.japaLog.unshift({ date: new Date().toISOString().slice(0, 10), count: tapCount, mantra: 'Bhairava Mūla Mantra', notes: '' });
+    persist();
+    tapCount = 0;
+    document.getElementById('tapCount').textContent = tapCount;
+    showToast('Sitting saved to your record.');
+    renderTable();
+  });
+
+  document.getElementById('japaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const date = document.getElementById('jDate').value;
+    const count = Number(document.getElementById('jCount').value);
+    const mantra = document.getElementById('jMantra').value.trim() || 'Bhairava Mūla Mantra';
+    const notes = document.getElementById('jNotes').value.trim();
+    if (!date || !count) { showToast('Please enter a date and count.'); return; }
+    STATE.japaLog.unshift({ date, count, mantra, notes });
+    persist();
+    document.getElementById('jCount').value = '';
+    document.getElementById('jNotes').value = '';
+    showToast('Sitting logged.');
+    renderTable();
+  });
+
+  function renderTable() {
+    const body = document.getElementById('japaTableBody');
+    body.innerHTML = '';
+    STATE.japaLog.slice(0, 30).forEach(entry => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="lt-date">${entry.date}</td>
+        <td>${entry.mantra}</td>
+        <td class="lt-count">${entry.count}</td>
+        <td style="color:var(--ink-mute);font-size:13px;">${entry.notes || '—'}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  renderTable();
+</script>
+</body>
+</html>

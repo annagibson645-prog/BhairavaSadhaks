@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· गुरु दर्शन ·  Time with Guruji  ·</div>
+    <h1 class="page-title">Request a <em>Conversation</em></h1>
+    <p class="page-lede">Advancing to a new stage, requesting the second path, or simply needing guidance — a stage only unlocks after this conversation takes place.</p>
+
+    <div class="card-grid grid-2" style="align-items:start;">
+      <div class="card">
+        <div class="mono-label" style="margin-bottom:16px;">New Request</div>
+        <form id="calForm">
+          <div class="field">
+            <label for="reasonSelect">Reason</label>
+            <select id="reasonSelect">
+              <option>Advance to the next stage</option>
+              <option>Request the second path (dual mandala)</option>
+              <option>General guidance</option>
+              <option>Ashṭamī observance question</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prefDate">Preferred date</label>
+            <input type="date" id="prefDate">
+          </div>
+          <div class="field">
+            <label for="prefTime">Preferred time</label>
+            <input type="time" id="prefTime">
+          </div>
+          <div class="field">
+            <label for="calMsg">Message to Guruji</label>
+            <textarea id="calMsg" placeholder="Share anything that would help Guruji prepare for the conversation..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-block"><span>Send Request</span><span class="arrow">→</span></button>
+        </form>
+        <p class="help-text">Prototype note: this simulates a request landing on Guruji's calendar. The real integration (Calendly / Google Calendar / manual admin confirmation) is still to be decided.</p>
+      </div>
+
+      <div>
+        <div class="mono-label" style="margin-bottom:16px;">Your Requests</div>
+        <div id="requestList"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  document.getElementById('prefDate').value = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+
+  document.getElementById('calForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const reason = document.getElementById('reasonSelect').value;
+    const date = document.getElementById('prefDate').value;
+    const time = document.getElementById('prefTime').value;
+    const message = document.getElementById('calMsg').value.trim();
+    STATE.calendarRequests.unshift({ date, time, reason, message, status: 'pending' });
+    persist();
+    document.getElementById('calMsg').value = '';
+    showToast('Request sent to Guruji.');
+    renderRequests();
+  });
+
+  function renderRequests() {
+    const list = document.getElementById('requestList');
+    if (STATE.calendarRequests.length === 0) {
+      list.innerHTML = `<div class="card"><p style="color:var(--ink-mute);font-style:italic;margin:0;">No requests yet.</p></div>`;
+      return;
+    }
+    list.innerHTML = '';
+    STATE.calendarRequests.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.style.marginBottom = '14px';
+      const tagClass = r.status === 'confirmed' ? 'tag-completed' : 'tag-pending';
+      div.innerHTML = `
+        <span class="stage-status-tag ${tagClass}">${r.status === 'confirmed' ? 'Confirmed' : 'Pending'}</span>
+        <h3 style="font-family:var(--display);font-style:italic;font-weight:400;font-size:18px;margin:8px 0 4px;color:var(--paper);">${r.reason}</h3>
+        <p style="font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:0.08em;margin:0 0 10px;">${r.date || ''} ${r.time || ''}</p>
+        ${r.message ? `<p style="color:var(--paper-2);font-size:14px;font-style:italic;">"${r.message}"</p>` : ''}
+      `;
+      list.appendChild(div);
+    });
+  }
+  renderRequests();
+</script>
+</body>
+</html>

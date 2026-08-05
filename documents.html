@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacred Documents — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· ग्रन्थ ·  Sacred Texts  ·</div>
+    <h1 class="page-title">Sacred <em>Documents</em></h1>
+    <p class="page-lede">Guidance texts unlock as you progress. Documents for stages beyond your current one remain sealed until Guruji advances you.</p>
+
+    <div id="docSections"></div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="docModal">
+  <div class="modal-box">
+    <button class="modal-close" id="docModalClose">×</button>
+    <div class="doc-page" id="docModalContent"></div>
+    <div style="margin-top:20px;">
+      <button class="btn btn-ghost" onclick="window.print()"><span>Print</span></button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  const stages = stagesForPath(STATE.path);
+  const host = document.getElementById('docSections');
+
+  stages.forEach(stage => {
+    const status = getStageStatus(stage.id);
+    const locked = status === 'locked' || status === 'pending_unlock';
+    const section = document.createElement('div');
+    section.style.marginBottom = '30px';
+    section.innerHTML = `
+      <div class="mono-label" style="margin-bottom:12px;">${stage.mandala} · ${stage.title}${locked ? ' — Sealed' : ''}</div>
+    `;
+    const docs = DOCS_BY_STAGE[stage.id] || [];
+    docs.forEach((doc, idx) => {
+      const row = document.createElement('div');
+      row.className = 'doc-row' + (locked ? ' locked' : '');
+      row.innerHTML = `
+        <div class="doc-info">
+          <span class="doc-icon">${locked ? '🔒' : 'ॐ'}</span>
+          <div>
+            <div class="doc-title">${doc.title}</div>
+            <div class="doc-sub">${locked ? 'Unlocks with this stage' : doc.type}</div>
+          </div>
+        </div>
+        <div class="doc-actions">
+          ${locked ? '' : `
+            <button class="icon-btn" data-view="${stage.id}-${idx}" title="View">📖</button>
+            <button class="icon-btn" data-download="${doc.title}" title="Download">⬇</button>
+          `}
+        </div>`;
+      section.appendChild(row);
+    });
+    host.appendChild(section);
+  });
+
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [stageId, idx] = btn.getAttribute('data-view').split('-').map(Number);
+      const stage = stages.find(s => s.id === stageId);
+      const doc = DOCS_BY_STAGE[stageId][idx];
+      document.getElementById('docModalContent').innerHTML = `
+        <h2>${doc.title}</h2>
+        <p class="mono-label" style="margin-bottom:20px;">${stage.mandala} · ${doc.type}</p>
+        <p>This is a placeholder for the actual sacred text. In the finished portal, the full guidance document — Sankalpa, procedure, and viniyoga — will render here for reading, printing, or offline download for ritual use.</p>
+        <p>॥ जय भैरव ॥</p>
+      `;
+      document.getElementById('docModal').classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-download]').forEach(btn => {
+    btn.addEventListener('click', () => showToast(`Downloading "${btn.getAttribute('data-download')}"...`));
+  });
+  document.getElementById('docModalClose').addEventListener('click', () => document.getElementById('docModal').classList.remove('open'));
+  document.getElementById('docModal').addEventListener('click', (e) => { if (e.target.id === 'docModal') e.currentTarget.classList.remove('open'); });
+</script>
+</body>
+</html>

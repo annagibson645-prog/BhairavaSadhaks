@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Journey — Bhairava Anugraha</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text"><div class="name">Bhairava Anugraha</div><div class="tag">Sadhaka Portal</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="journey.html" data-page="journey.html">Journey</a>
+      <a href="japa.html" data-page="japa.html">Japa</a>
+      <a href="journal.html" data-page="journal.html">Journal</a>
+      <a href="documents.html" data-page="documents.html">Documents</a>
+      <a href="calendar.html" data-page="calendar.html">Calendar</a>
+    </nav>
+    <div class="header-right">
+      <span class="path-badge" data-path-badge>—</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>A</div>
+        <div class="user-name-block"><div class="n" data-user-name></div><div class="s" data-user-sname></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="eyebrow">· साधना पद्धति ·  The Path of Awakening  ·</div>
+    <h1 class="page-title">Your <em>Journey</em></h1>
+    <p class="page-lede">Each stage is sealed until the one before it is complete. When you're ready to move forward, request time with Guruji — the next stage opens after that conversation, not before.</p>
+
+    <div id="journeyPath" class="journey-path"></div>
+
+    <div class="card" style="margin-top:36px;" id="dualPathCard"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  if (!STATE.path) window.location.href = 'choose-path.html';
+
+  const stages = stagesForPath(STATE.path);
+  const container = document.getElementById('journeyPath');
+
+  const nodeGlyph = { completed: '✓', current: '', locked: '' };
+
+  stages.forEach((stage, i) => {
+    const status = getStageStatus(stage.id);
+    const isLast = i === stages.length - 1;
+
+    const row = document.createElement('div');
+    row.className = 'stage-row';
+
+    let tag, tagClass, actionHtml;
+    if (status === 'completed') {
+      tag = 'Completed'; tagClass = 'tag-completed';
+      actionHtml = `<a href="documents.html" class="btn btn-ghost"><span>View Stage Documents</span><span class="arrow">→</span></a>`;
+    } else if (status === 'current') {
+      tag = 'In Progress'; tagClass = 'tag-current';
+      actionHtml = `
+        <div class="stage-meta">
+          <div class="m-item">Day<br><b>${STATE.dayInStage} of ${stage.days[0]}–${stage.days[1]}</b></div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="japa.html" class="btn"><span>Continue Practice</span><span class="arrow">→</span></a>
+          <a href="documents.html" class="btn btn-ghost"><span>Stage Documents</span></a>
+        </div>`;
+    } else if (status === 'pending_unlock') {
+      tag = 'Pending Guru Conversation'; tagClass = 'tag-pending';
+      actionHtml = `
+        <p class="locked-msg">This stage remains sealed until your conversation with Guruji is complete.</p>
+        <a href="calendar.html" class="btn btn-crimson"><span>View Request</span><span class="arrow">→</span></a>`;
+    } else {
+      tag = 'Locked'; tagClass = 'tag-locked';
+      actionHtml = `
+        <p class="locked-msg">This stage remains sealed until ${stages[i-1] ? stages[i-1].title : 'the prior stage'} is complete.</p>
+        <button class="btn btn-ghost" data-request-stage="${stage.id}"><span>Request to Advance</span><span class="arrow">→</span></button>`;
+    }
+
+    row.innerHTML = `
+      <div class="stage-node-col">
+        <div class="stage-node ${status === 'pending_unlock' ? 'locked' : status}">${status === 'completed' ? '✓' : stage.id}</div>
+        ${!isLast ? `<div class="stage-connector ${status === 'completed' ? 'filled' : ''}"></div>` : ''}
+      </div>
+      <div class="card stage-card ${status === 'locked' || status === 'pending_unlock' ? 'locked-card' : ''}">
+        <span class="stage-status-tag ${tagClass}">${tag}</span>
+        <h3>${stage.mandala} · ${stage.title}</h3>
+        <p class="stage-sub">${stage.subtitle}</p>
+        <p style="color:var(--paper-2);font-size:14.5px;">${stage.desc}</p>
+        ${actionHtml}
+      </div>
+    `;
+    container.appendChild(row);
+  });
+
+  container.querySelectorAll('[data-request-stage]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.getAttribute('data-request-stage'));
+      requestStageUnlock(id);
+      showToast('Request sent — Guruji will confirm a time on the Calendar page.');
+      setTimeout(() => location.reload(), 900);
+    });
+  });
+
+  // Dual-path card
+  const dualCard = document.getElementById('dualPathCard');
+  const otherPath = STATE.path === 'bhairava' ? 'Devi Upāsanā' : 'Bhairava Anugraha';
+  if (STATE.dualPathUnlocked) {
+    dualCard.innerHTML = `
+      <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-3);">Dual-Path Unlocked</span>
+      <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--paper-2);margin:10px 0 14px;">
+        Guruji has approved practicing ${otherPath} alongside your current mandala.
+      </p>
+      <a href="choose-path.html" class="btn btn-ghost"><span>View ${otherPath}</span><span class="arrow">→</span></a>`;
+  } else {
+    dualCard.innerHTML = `
+      <span class="badge">Single Mandala Focus</span>
+      <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--paper-2);margin:10px 0 14px;">
+        You are currently focused on one mandala at a time, as is customary. Practicing ${otherPath} alongside it requires Guruji's approval.
+      </p>
+      <a href="calendar.html" class="btn btn-ghost"><span>Request Dual-Path Approval</span><span class="arrow">→</span></a>`;
+  }
+</script>
+</body>
+</html>
