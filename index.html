@@ -3,52 +3,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhairava Anugraha — Sadhaka Portal</title>
+<title>Bhairava Anugraha — Home</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-  body { justify-content: center; align-items: center; }
-  .splash { text-align: center; padding: 40px 20px; max-width: 560px; }
-  .splash .om { font-family: var(--skt); font-size: 54px; color: var(--gold); display: block; margin-bottom: 18px; }
-  .splash h1 { font-family: var(--display); font-weight: 400; font-size: 44px; margin: 0 0 6px; color: var(--paper); }
-  .splash h1 em { font-style: italic; color: var(--gold-3); }
-  .splash .sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 30px; }
-  .splash .lede { color: var(--ink-mute); font-size: 15.5px; margin-bottom: 36px; }
-  .splash-form { text-align: left; }
+  .hero-section {
+    text-align: center;
+    padding: 60px 20px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .hero-section .om {
+    font-family: var(--skt);
+    font-size: 58px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .hero-section h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 46px;
+    margin: 0 0 12px;
+    color: var(--paper);
+  }
+  .hero-section h1 em {
+    font-style: italic;
+    color: var(--gold-3);
+  }
+  .hero-section .sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .hero-section .lede {
+    color: var(--ink-mute);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  /* Home Tabbed System */
+  .home-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto 40px;
+    max-width: 680px;
+    border-bottom: 1px solid var(--ink-vague);
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+  .tab-btn:hover {
+    color: var(--gold-3);
+    background: rgba(212,166,74,0.06);
+  }
+  .tab-btn.active {
+    color: var(--gold);
+    background: rgba(212,166,74,0.10);
+    border-color: var(--gold-deep);
+  }
+
+  .home-content-section {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+  .home-content-section.active {
+    display: block;
+  }
+  
+  .caution-card {
+    border-color: var(--crimson);
+    background: rgba(106,16,16,0.03);
+    margin-top: 40px;
+  }
+  :root[data-theme="light"] .caution-card {
+    background: rgba(138,22,22,0.02);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-  <div class="splash">
-    <span class="om">ॐ</span>
-    <div class="mono-label" style="justify-content:center;display:flex;margin-bottom:14px;">Sadhaka Portal · Prototype</div>
-    <h1>Bhairava <em>Anugraha</em></h1>
-    <p class="lede">Your practice, your record, your path — held in one quiet place. Log your japa, keep your journal, and see exactly where you stand in your sādhanā.</p>
 
-    <div class="card splash-form" style="text-align:left;">
-      <div class="field">
-        <label for="nameInput">Name</label>
-        <input type="text" id="nameInput" placeholder="Your name" value="Ananda Kumar">
-      </div>
-      <div class="field" style="margin-bottom:24px;">
-        <label for="snameInput">Spiritual name (optional)</label>
-        <input type="text" id="snameInput" placeholder="Given by Guruji" value="Śivadās">
-      </div>
-      <button class="btn btn-block" id="enterBtn"><span>Enter the Portal</span><span class="arrow">→</span></button>
-    </div>
-    <p class="help-text" style="margin-top:20px;">Prototype note: this is a clickable design draft with sample data stored in your browser — nothing here is connected to the real site yet.</p>
+<header class="site-header">
+  <div class="header-inner">
+    <!-- Filled dynamically by app.js -->
   </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    
+    <div class="hero-section">
+      <span class="om">ॐ</span>
+      <span class="sub">दैव अनुग्रह · HIS GRACE</span>
+      <h1>Bhairava <em>Anugraha</em></h1>
+      <p class="lede">
+        Welcome to this sacred space — where each breath, each mantra, and each step is held in the unseen embrace of Guru Bhairava. 
+        This is not just a website or a platform; it is a quiet unfolding of His will through the heart of a seeker.
+      </p>
+      
+      <div class="divider-orn"><span class="glyph">◇</span></div>
+    </div>
+
+    <!-- Navigation Tabs for Info -->
+    <div class="home-tabs">
+      <button class="tab-btn active" onclick="switchHomeTab('grace')">His Grace</button>
+      <button class="tab-btn" onclick="switchHomeTab('bhairava')">Bhairava Sadhana</button>
+      <button class="tab-btn" onclick="switchHomeTab('rudraksha')">Rudraksha Dīkṣā</button>
+      <button class="tab-btn" onclick="switchHomeTab('devi')">Devi Space</button>
+    </div>
+
+    <!-- Tab 1: His Grace -->
+    <div id="tab-grace" class="home-content-section active">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 14px;">The Unseen Embrace</h3>
+          <p style="color:var(--paper-2); line-height:1.7;">
+            Here, every mantra, reflection, and story is an offering at His feet. Each path shared, each sādhana offered, is not a destination — but a doorway. A step not to attain, but to dissolve. Not for knowledge, but for awareness. Not for becoming more — but for becoming empty of self.
+          </p>
+          <p style="color:var(--paper-2); line-height:1.7; margin-top:12px;">
+            If you’ve found your way here, know that it is by His grace alone. Even this moment of recognition is His blessing — a silent call, a step closer to the formless, ever-present truth of Bhairava.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 14px;">Returning to Truth</h3>
+          <p style="color:var(--paper-2); line-height:1.7;">
+            This space is not about reaching heights. It is about returning. Returning to that which never left — Him. May His presence melt your boundaries, may His love burn away the self — until all returns to Him.
+          </p>
+          <div style="margin-top:20px; text-align:center;">
+            <button class="btn" onclick="openLoginModal()"><span>Enter the Portal</span><span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Bhairava Sadhana -->
+    <div id="tab-bhairava" class="home-content-section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 4px;">Pūrva Sādhanā</h3>
+          <div class="mono-label" style="margin-bottom:14px; font-size:10px;">The Foundation · 144 Days</div>
+          <p style="color:var(--paper-2); line-height:1.7;">
+            The journey starts here — with the Initial Stage of Bhairava Sadhana. We begin with Bhairava Upasana and Krishna Paksha Ashtami Sadhana. 
+            The Pūrva Sādhanā unfolds over 144 days (3 Mandalas) of consistent practice. This becomes the <em>adhara</em> — the foundation of all deeper experiences to come.
+          </p>
+          <p style="color:var(--paper-2); line-height:1.7; margin-top:12px;">
+            Upon completing Two Mandalas (96 days), a Yantra will be shared as a mark of readiness. A gentle check-in will assess readiness for the next phase.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 14px;">The Three Charaṇas</h3>
+          
+          <div style="margin-bottom:14px;">
+            <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">Prathama Charaṇa (Stage 1)</b>
+            <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Duration: 48 - 144 Days (1-3 Mandalas). Foundational path of Sadhana, purification, and preparation.</p>
+          </div>
+          
+          <div style="margin-bottom:14px;">
+            <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">Dvitīya Charaṇa (Stage 2)</b>
+            <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Duration: 48 - 240 Days (1-5 Mandalas). Deeper mantra process and developing Divine Awareness (Daiva Bhāva).</p>
+          </div>
+          
+          <div>
+            <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">Tṛtīya Charaṇa (Stage 3)</b>
+            <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Duration: 144 - 384 Days (3-8 Mandalas). Merging and entering the fullness of Daiva Anugraha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Rudraksha -->
+    <div id="tab-rudraksha" class="home-content-section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 4px;">Rudraksha Dīkṣā</h3>
+          <div class="mono-label" style="margin-bottom:14px; font-size:10px;">रुद्राक्ष यन्त्रमयम् · Aligning Energy</div>
+          <p style="color:var(--paper-2); line-height:1.7;">
+            Once you complete the Prathama Charaṇa, you stand at the threshold of the next sacred movement — Rudraksha Dīkṣā. 
+            This is a quiet alignment where your energy body begins to resonate with deeper layers of Bhairava’s presence, using Rudraksha as a tool and Yantra.
+          </p>
+          <p style="color:var(--paper-2); line-height:1.7; margin-top:12px;">
+            The journey flows over time, typically 21 to 48 days per bead, guided by your receptivity and His grace.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 14px;">The Rudraksha Beads</h3>
+          
+          <div style="margin-bottom:14px; display:flex; gap:14px; align-items:start;">
+            <div class="user-avatar" style="width:34px; height:34px; border-radius:50%; font-size:16px;">8</div>
+            <div>
+              <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">8 Mukhi Rudraksha</b>
+              <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Clears inner blocks, awakens clarity, and connects directly to the Aṣṭha Bhairava mandala.</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom:14px; display:flex; gap:14px; align-items:start;">
+            <div class="user-avatar" style="width:34px; height:34px; border-radius:50%; font-size:16px;">11</div>
+            <div>
+              <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">11 Mukhi Rudraksha</b>
+              <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Strengthens intense spiritual practice (tapas), protects the path, and kindles the fire of the 11 Rudras.</p>
+            </div>
+          </div>
+          
+          <div style="display:flex; gap:14px; align-items:start;">
+            <div class="user-avatar" style="width:34px; height:34px; border-radius:50%; font-size:16px;">14</div>
+            <div>
+              <b style="color:var(--gold-2); font-family:var(--display); font-size:18px;">14 Mukhi Rudraksha</b>
+              <p style="color:var(--ink-mute); font-size:13.5px; margin:2px 0 0;">Opens intuitive command, brings absolute fearlessness, and inspires deeper surrender.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Devi Space -->
+    <div id="tab-devi" class="home-content-section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 4px;">Maa Kāmākhyā</h3>
+          <div class="mono-label" style="margin-bottom:14px; font-size:10px;">The Ultimate Womb of Power</div>
+          <p style="color:var(--paper-2); line-height:1.7;">
+            Maa Kāmākhyā is the complete embodiment of all forms of the Divine Feminine. 
+            Guru Bhairava is the foundation (Adharaha) upon which all sadhanas rest, and upon this powerful ground, Devi descends to anchor, bless, and guide.
+          </p>
+          <p style="color:var(--paper-2); line-height:1.7; margin-top:12px;">
+            Every mantra and offering made to any form of Shakti (Kali, Tara, Chhinnamasta, Dhumavati) ultimately reaches Her Yoni Peetha, the sacred seat of cosmic creation.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3 style="font-family:var(--display); font-style:italic; font-size:26px; color:var(--gold); margin:0 0 14px;">Kāmākhyā Sadhana Guidelines</h3>
+          <ul style="color:var(--paper-2); font-size:14px; line-height:1.6; display:flex; flex-direction:column; gap:8px;">
+            <li><strong style="color:var(--gold-2);">Eligibility:</strong> Anyone aged 16 years or above, of any gender. No formal Guru initiation (Deeksha) is required to start.</li>
+            <li><strong style="color:var(--gold-2);">Direction:</strong> Face North, East, or Northeast during practice.</li>
+            <li><strong style="color:var(--gold-2);">Gupta Navratris:</strong> Practices are highly potent during secret winter and monsoon Gupta Navratris.</li>
+            <li><strong style="color:var(--gold-2);">Menstruation:</strong> There are no restrictions; Sadhana may be continued without pause.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caution Warning Callout -->
+    <div class="card caution-card">
+      <span class="stage-status-tag tag-pending">A Gentle Caution for the Seeker</span>
+      <p style="font-family:var(--display); font-style:italic; font-size:17.5px; color:var(--paper); margin:8px 0 10px;">
+        Are you truly ready? This is not a title to earn, not a badge to display but a sacred walk into the fire of truth. 
+        This path is not about becoming more or gaining... It is about un-becoming, about losing self. Letting go of all that you think you are — the ego, the ideas, the noise.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="skt">जय माँ कामाख्या   जय भैरव</span>
+    <span class="fine">Bhairava Anugraha · Sadhaka Portal · Prototype</span>
+  </div>
+</footer>
 
 <script src="assets/app.js"></script>
 <script>
-  document.getElementById('enterBtn').addEventListener('click', () => {
-    const name = document.getElementById('nameInput').value.trim() || 'Ananda Kumar';
-    const sname = document.getElementById('snameInput').value.trim();
-    STATE.user.name = name;
-    STATE.user.spiritualName = sname;
-    STATE.user.initial = name.charAt(0).toUpperCase();
-    STATE.onboarded = true;
-    persist();
-    window.location.href = STATE.path ? 'dashboard.html' : 'choose-path.html';
-  });
+  function switchHomeTab(tabId) {
+    // Update tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Update content sections
+    document.querySelectorAll('.home-content-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
 </script>
 </body>
 </html>
+

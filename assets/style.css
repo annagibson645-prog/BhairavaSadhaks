@@ -35,33 +35,41 @@
 /* ---------- Light mode — "Paper & Gold" ----------
    Same tokens, same names, inverted for a cream/manuscript-page reading. */
 :root[data-theme="light"] {
-  --void:      #f6f0df;
-  --ink:       #faf6ea;
-  --warm:      #ffffff;
-  --warm-2:    #f2ead4;
-  --leather:   #e9dcbc;
-  --gold:      #9c6b1a;
-  --gold-2:    #b8842a;
-  --gold-3:    #7a5210;
-  --gold-deep: #8a5e1a;
-  --crimson:   #8a1616;
-  --crimson-2: #6a1010;
-  --paper:     #241a10;
-  --paper-2:   #4a3624;
-  --ink-mute:  rgba(36,26,16,0.64);
-  --ink-dim:   rgba(36,26,16,0.42);
-  --ink-vague: rgba(36,26,16,0.15);
+  --void:      #f4edd8; /* Muted warm parchment background */
+  --ink:       #ebdcb9; /* Darker parchment shadows / header */
+  --warm:      #faf6ed; /* Lighter parchment page color for cards */
+  --warm-2:    #f5edd8; /* Standard card gradient start */
+  --leather:   #decfa6; /* Borders and subtle lines */
+  --gold:      #8a5a16; /* Muted antique gold */
+  --gold-2:    #aa731e; /* Shimmering gold highlight */
+  --gold-3:    #6e440b; /* Dark gold/brown for text contrast */
+  --gold-deep: #7c4d11;
+  --crimson:   #8a1616; /* Temple vermillion red */
+  --crimson-2: #6a0d0d;
+  --paper:     #2b1a0d; /* Iron-gall ink color for main body text */
+  --paper-2:   #422915; /* Walnut shell color for secondary text */
+  --ink-mute:  rgba(43,26,13,0.68);
+  --ink-dim:   rgba(43,26,13,0.46);
+  --ink-vague: rgba(43,26,13,0.18);
 }
-:root[data-theme="light"] .site-header { background: rgba(250,246,234,0.88); }
+:root[data-theme="light"] body {
+  background: var(--void);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(138,90,22,0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(138,22,22,0.08) 0%, transparent 50%);
+}
+:root[data-theme="light"] .site-header { background: rgba(235,220,185,0.92); }
 :root[data-theme="light"] input[type=text],
 :root[data-theme="light"] input[type=number],
 :root[data-theme="light"] input[type=date],
 :root[data-theme="light"] input[type=time],
 :root[data-theme="light"] textarea,
-:root[data-theme="light"] select { background: rgba(36,26,16,0.035); }
+:root[data-theme="light"] select { background: rgba(43,26,13,0.04); color: var(--paper); border-color: rgba(43,26,13,0.15); }
 :root[data-theme="light"] .btn-crimson { color: var(--crimson-2); }
 :root[data-theme="light"] .tag-pending { color: var(--crimson-2); }
 :root[data-theme="light"] .card::before { opacity: 0.35; }
+:root[data-theme="light"] .doc-row { background: rgba(43,26,13,0.02); }
+:root[data-theme="light"] .radio-card { background: rgba(43,26,13,0.01); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

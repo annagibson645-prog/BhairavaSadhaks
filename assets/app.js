@@ -201,32 +201,148 @@ function showToast(msg) {
   window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ---------- Nav active state ---------- */
+/* ---------- Nav active state (Not used directly, handled dynamically in fillHeaderChrome) ---------- */
 function markActiveNav() {
-  const path = location.pathname.split('/').pop() || 'dashboard.html';
-  document.querySelectorAll('.main-nav a').forEach(a => {
-    if (a.getAttribute('data-page') === path) a.classList.add('active');
-  });
+  // Navigation active states are handled dynamically in fillHeaderChrome
+}
+
+/* ---------- Login Modal Launcher ---------- */
+function openLoginModal() {
+  let modal = document.getElementById('loginModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal-backdrop';
+    modal.id = 'loginModal';
+    modal.innerHTML = `
+      <div class="modal-box" style="max-width: 480px;">
+        <button class="modal-close" id="closeLoginModalBtn">×</button>
+        <div class="mono-label" style="margin-bottom:12px; text-align: center;">Sadhaka Portal Entrance</div>
+        <h2 style="font-family:var(--display); font-style:italic; font-size: 32px; text-align: center; margin: 0 0 24px; color: var(--gold-3);">Enter the Portal</h2>
+        
+        <div class="card" style="text-align:left;">
+          <div class="field">
+            <label for="nameInput">Name</label>
+            <input type="text" id="nameInput" placeholder="Your name" value="Ananda Kumar">
+          </div>
+          <div class="field" style="margin-bottom:24px;">
+            <label for="snameInput">Spiritual name (optional)</label>
+            <input type="text" id="snameInput" placeholder="Given by Guruji" value="Śivadās">
+          </div>
+          <button class="btn btn-block" id="enterBtn"><span>Enter the Portal</span><span class="arrow">→</span></button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('closeLoginModalBtn').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      const name = document.getElementById('nameInput').value.trim() || 'Ananda Kumar';
+      const sname = document.getElementById('snameInput').value.trim();
+      STATE.user.name = name;
+      STATE.user.spiritualName = sname;
+      STATE.user.initial = name.charAt(0).toUpperCase();
+      STATE.onboarded = true;
+      persist();
+      modal.classList.remove('open');
+      window.location.href = STATE.path ? 'dashboard.html' : 'choose-path.html';
+    });
+  }
+  
+  modal.classList.add('open');
 }
 
 /* ---------- Header injection helpers (path badge / user) ---------- */
 function fillHeaderChrome() {
-  const badge = document.querySelector('[data-path-badge]');
-  if (badge) {
+  const headerInner = document.querySelector('.site-header .header-inner');
+  if (!headerInner) return;
+
+  const currentPath = location.pathname.split('/').pop() || 'index.html';
+
+  // Brand link
+  const brandHref = STATE.onboarded && STATE.path ? 'dashboard.html' : 'index.html';
+  
+  let navHtml = '';
+  let rightHtml = '';
+
+  if (!STATE.onboarded) {
+    // Public Navigation
+    navHtml = `
+      <a href="index.html" class="${currentPath === 'index.html' ? 'active' : ''}" data-page="index.html">Home</a>
+    `;
+    rightHtml = `
+      <button class="btn btn-ghost" id="navLoginBtn" style="padding: 8px 16px;"><span>Enter Portal</span><span class="arrow">→</span></button>
+    `;
+  } else {
+    // Logged in Navigation
+    const pathBadgeText = !STATE.path ? 'Path Not Chosen' : (STATE.dualPathUnlocked ? 'Bhairava + Devi' : (STATE.path === 'bhairava' ? 'Bhairava Anugraha' : 'Devi Upāsanā'));
+    
+    // Check if path is chosen, if not show only Home and Logout
     if (!STATE.path) {
-      badge.textContent = 'Path Not Chosen';
-    } else if (STATE.dualPathUnlocked) {
-      badge.textContent = 'Bhairava + Devi';
+      navHtml = `
+        <a href="index.html" class="${currentPath === 'index.html' ? 'active' : ''}" data-page="index.html">Home</a>
+        <a href="choose-path.html" class="${currentPath === 'choose-path.html' ? 'active' : ''}" data-page="choose-path.html">Choose Path</a>
+      `;
     } else {
-      badge.textContent = STATE.path === 'bhairava' ? 'Bhairava Anugraha' : 'Devi Upāsanā';
+      navHtml = `
+        <a href="index.html" class="${currentPath === 'index.html' ? 'active' : ''}" data-page="index.html">Home</a>
+        <a href="dashboard.html" class="${currentPath === 'dashboard.html' ? 'active' : ''}" data-page="dashboard.html">Dashboard</a>
+        <a href="journey.html" class="${currentPath === 'journey.html' ? 'active' : ''}" data-page="journey.html">Journey</a>
+        <a href="japa.html" class="${currentPath === 'japa.html' ? 'active' : ''}" data-page="japa.html">Japa</a>
+        <a href="journal.html" class="${currentPath === 'journal.html' ? 'active' : ''}" data-page="journal.html">Journal</a>
+        <a href="documents.html" class="${currentPath === 'documents.html' ? 'active' : ''}" data-page="documents.html">Documents</a>
+        <a href="calendar.html" class="${currentPath === 'calendar.html' ? 'active' : ''}" data-page="calendar.html">Calendar</a>
+      `;
     }
+
+    rightHtml = `
+      <span class="path-badge" data-path-badge>${pathBadgeText}</span>
+      <div class="user-chip">
+        <div class="user-avatar" data-user-avatar>${STATE.user.initial}</div>
+        <div class="user-name-block">
+          <div class="n" data-user-name>${STATE.user.spiritualName || STATE.user.name}</div>
+          <div class="s" style="cursor: pointer; text-decoration: underline; color: var(--gold);" id="logoutBtn">Exit Portal</div>
+        </div>
+      </div>
+    `;
   }
-  const nameEl = document.querySelector('[data-user-name]');
-  const sName = document.querySelector('[data-user-sname]');
-  const avatar = document.querySelector('[data-user-avatar]');
-  if (nameEl) nameEl.textContent = STATE.user.name;
-  if (sName) sName.textContent = STATE.user.spiritualName;
-  if (avatar) avatar.textContent = STATE.user.initial;
+
+  headerInner.innerHTML = `
+    <a href="${brandHref}" class="brand">
+      <span class="brand-om">ॐ</span>
+      <div class="brand-text">
+        <div class="name">Bhairava Anugraha</div>
+        <div class="tag">Sadhaka Portal</div>
+      </div>
+    </a>
+    <nav class="main-nav" style="display: flex;">
+      ${navHtml}
+    </nav>
+    <div class="header-right">
+      ${rightHtml}
+    </div>
+  `;
+
+  // Attach event listeners
+  const loginBtn = document.getElementById('navLoginBtn');
+  if (loginBtn) {
+    loginBtn.addEventListener('click', () => {
+      openLoginModal();
+    });
+  }
+
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      STATE.onboarded = false;
+      STATE.user = { name: '', spiritualName: '', initial: '' };
+      STATE.path = null;
+      persist();
+      window.location.href = 'index.html';
+    });
+  }
 }
 
 /* ---------- Demo control panel ---------- */
@@ -266,10 +382,22 @@ function renderDemoPanel() {
   if (lbl) lbl.textContent = STATE.path ? `${STATE.currentStageId} / ${stagesForPath(STATE.path).length}` : '—';
 }
 
+/* ---------- Authentication Check ---------- */
+function checkAuth() {
+  const pathName = location.pathname.split('/').pop() || 'index.html';
+  const isPublic = pathName === 'index.html';
+
+  if (!STATE.onboarded && !isPublic) {
+    window.location.href = 'index.html';
+  } else if (STATE.onboarded && !STATE.path && pathName !== 'choose-path.html' && !isPublic) {
+    window.location.href = 'choose-path.html';
+  }
+}
+
 /* ---------- Boot ---------- */
+checkAuth();
 document.addEventListener('DOMContentLoaded', () => {
   fillHeaderChrome();
-  markActiveNav();
   renderDemoPanel();
   renderThemeToggle();
 });
